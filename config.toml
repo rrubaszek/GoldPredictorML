@@ -1,0 +1,4 @@
+[data]
+tickers = ["GC=F", "SI=F", "DX-Y.NYB"]
+start = 2025-01-01
+end = 2025-06-01
