@@ -1,5 +1,6 @@
-from goldpredictorml.data.downloader import run
 from goldpredictorml.config import load_config
+from goldpredictorml.data.downloader import run
+
 
 def main() -> None:
     config = load_config()

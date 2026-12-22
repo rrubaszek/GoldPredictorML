@@ -21,6 +21,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
+    "pandas-stubs>=3.1.2.261202",
     "pytest>=9.2.0",
     "pytest-socket>=0.8.1",
     "ruff>=0.17.8",
@@ -49,3 +50,8 @@ select = [
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+# yfinance ships neither type hints nor stubs.
+module = ["yfinance", "yfinance.*"]
+ignore_missing_imports = true

@@ -1,1 +1,1 @@
-"""Module responsible for taking raw data and preparing features. Cleaning and saving ready dataset."""
+"""Module responsible for turning raw data into features and saving the cleaned dataset."""
