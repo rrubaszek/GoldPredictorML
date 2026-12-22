@@ -1,0 +1,44 @@
+# --- Python ---
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# --- uv ---
+.venv/
+# uv.lock and .python-version stay in git: reproducible builds.
+
+# --- Tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Claude Code ---
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Data ---
+# Data CSVs and the forecast log are versioned in git on purpose:
+# results must be reproducible from a fresh clone, and git history
+# proves that old forecast log entries were not changed.
+
+# --- Docs ---
+docs/agent/
