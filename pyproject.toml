@@ -10,7 +10,7 @@ requires-python = ">=3.13"
 dependencies = []
 
 [project.scripts]
-goldpredictorml = "goldpredictorml:main"
+goldpredictorml = "goldpredictorml.main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.16,<0.14.0"]

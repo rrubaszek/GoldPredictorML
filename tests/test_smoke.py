@@ -3,7 +3,7 @@ import socket
 import pytest
 from pytest_socket import SocketBlockedError
 
-from goldpredictorml import main
+from goldpredictorml.main import main
 
 
 def test_main_runs(capsys: pytest.CaptureFixture[str]) -> None:
