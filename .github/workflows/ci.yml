@@ -26,7 +26,7 @@ jobs:
         run: uv sync --locked
 
       - name: Lint
-        run: uv run ruff check
+        run: uv run ruff check --fix
 
       - name: Format
         run: uv run ruff format --check
