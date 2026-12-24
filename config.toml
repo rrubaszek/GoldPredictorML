@@ -1,4 +1,65 @@
 [data]
-tickers = ["GC=F", "SI=F", "DX-Y.NYB"]
 start = 2025-01-01
-end = 2025-06-01
+end = 2025-06-01  # exclusive; remove it to download up to the run's as_of date
+
+# Paths are relative to this file's directory.
+# Append-only store with known_at (ADR-001).
+dataset_raw = "dataset/dataset_raw.csv"
+dataset_clean = "dataset/dataset_clean.csv"
+
+# Ticker = market. The market's closing time becomes known_at for history
+# from before the first download (ADR-001).
+[data.tickers]
+# Precious and industrial metals (futures)
+"GC=F" = "cme"             # Gold
+"SI=F" = "cme"             # Silver
+"PL=F" = "cme"             # Platinum
+"PA=F" = "cme"             # Palladium
+"HG=F" = "cme"             # Copper
+
+# Energy (futures)
+"CL=F" = "cme"             # WTI crude oil
+"BZ=F" = "cme"             # Brent crude oil (NYMEX contract)
+
+# US dollar and currencies
+"DX-Y.NYB" = "ice_us"      # US Dollar Index
+"EURUSD=X" = "fx"          # EUR/USD
+"JPY=X" = "fx"             # USD/JPY
+"CHF=X" = "fx"             # USD/CHF
+"CNY=X" = "fx"             # USD/CNY
+
+# US Treasury yields (index value = yield in %)
+"^IRX" = "cboe_rates"      # 13-week T-bill
+"^FVX" = "cboe_rates"      # 5-year
+"^TNX" = "cboe_rates"      # 10-year
+"^TYX" = "cboe_rates"      # 30-year
+
+# Bond and inflation-protected ETFs
+"TLT" = "us_equity"        # 20+ year Treasury bonds
+"TIP" = "us_equity"        # TIPS, proxy for real rates / inflation expectations
+
+# Volatility
+"^VIX" = "cboe_vol"        # S&P 500 implied volatility
+"^GVZ" = "cboe_vol"        # Gold ETF implied volatility
+"^MOVE" = "ice_indices"    # Treasury bond implied volatility
+
+# Equities and gold-related ETFs
+"^GSPC" = "us_equity"      # S&P 500
+"GLD" = "us_equity"        # SPDR Gold Shares (ETF flows/volume)
+"GDX" = "us_equity"        # Gold miners ETF
+
+# Crypto
+"BTC-USD" = "crypto"       # Bitcoin
+
+# Regular closing time in the market's local time zone; "24:00" means end of day.
+# Where Yahoo's exact cut-off is unclear, the later time is used: a late known_at
+# only delays data, an early one leaks the future into backtests.
+[data.markets]
+cme = { timezone = "America/New_York", close = "17:00" }          # COMEX/NYMEX: Globex session ends
+ice_us = { timezone = "America/New_York", close = "17:00" }       # ICE Futures US session ends
+fx = { timezone = "Europe/London", close = "24:00" }              # Yahoo FX day: London midnight to midnight
+cboe_rates = { timezone = "America/New_York", close = "16:15" }   # after the 15:00 bond market close
+cboe_vol = { timezone = "America/Chicago", close = "15:15" }      # VIX and GVZ final values
+us_equity = { timezone = "America/New_York", close = "16:00" }    # NYSE / Nasdaq closing auction
+ice_indices = { timezone = "America/New_York", close = "18:00" }  # MOVE: end-of-day calculation, time unverified
+crypto = { timezone = "UTC", close = "24:00" }                    # Yahoo crypto day: UTC midnight to midnight

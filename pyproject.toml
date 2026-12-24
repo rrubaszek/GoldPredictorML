@@ -8,11 +8,12 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "pandas>=3.1.2",
     "yfinance>=1.9.0",
 ]
 
 [project.scripts]
-goldpredictorml = "goldpredictorml.main:main"
+goldpredictorml = "goldpredictorml.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.16,<0.14.0"]
